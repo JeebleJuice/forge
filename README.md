@@ -48,7 +48,34 @@ cargo test --manifest-path src-tauri/Cargo.toml
 cargo check --manifest-path src-tauri/Cargo.toml
 ```
 
-## Package for Fedora
+## Linux AppImage
+
+Build only the portable AppImage with:
+
+```bash
+npm run desktop:appimage
+```
+
+The versioned artifact is written under `src-tauri/target/release/bundle/appimage/`.
+
+To build it and install or refresh a stable local launcher in one step:
+
+```bash
+npm run desktop:install
+```
+
+This copies the newest build to `~/Programs/Forge.AppImage`, makes it executable,
+installs the Forge icon, registers `~/.local/share/applications/forge.desktop`,
+and refreshes the desktop application database when that tool is available.
+Forge can then be launched as `~/Programs/Forge.AppImage` or from the desktop
+application launcher. If the AppImage is already built, install it without
+rebuilding with `npm run desktop:install-existing`.
+
+The installed AppImage contains Forge and its desktop runtime. ImageMagick,
+FFmpeg, ffprobe, and either `kdialog` or `zenity` remain host requirements for
+native file processing and pickers.
+
+## Full Fedora packaging
 
 ```bash
 npm run desktop:build

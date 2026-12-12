@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Forge
+Comment=Process images and videos privately on this device
+Exec=@APPIMAGE@
+Icon=forge
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=image;video;convert;compress;resize;metadata;
+StartupNotify=true
